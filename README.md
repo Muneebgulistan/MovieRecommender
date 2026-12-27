@@ -9,9 +9,8 @@ no database, no ratings history, and no external API.
 
 | Member | Roll / Reg # | Role |
 | --- | --- | --- |
-| Ali Sufian (Lead) | B25F0559AI154 | Backend / Interface |
+| Ali Sufian (Lead) | B25F0559AI154 | Backend / Interface / Algorithm |
 | Muneeb Gulistan | B25F0326AI153 | Data / Pipeline |
-| Abdullah Mushtaq | B25F0951AI119 | Algorithm / Logic |
 
 ## What it does
 

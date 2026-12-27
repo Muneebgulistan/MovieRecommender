@@ -4,7 +4,7 @@ Turns each movie's tags into TF-IDF vectors, builds one cosine-similarity
 matrix, and returns the most similar movies for any selected title.
 
 Course:  COMP-212L (Programming for AI Lab)
-Member:  Abdullah Mushtaq  -  Algorithm / Logic
+Member:  Ali Sufian  -  Algorithm / Logic
 """
 
 import numpy as np

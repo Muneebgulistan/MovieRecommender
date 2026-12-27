@@ -4,7 +4,7 @@ These notes explain the project in plain words so each member can explain their 
 line by line. The work is split into three parts:
 
 - **Part 1 — Data (Muneeb Gulistan)**
-- **Part 2 — Algorithm (Abdullah Mushtaq)**
+- **Part 2 — Algorithm (Ali Sufian)**
 - **Part 3 — Interface (Ali Sufian)**
 
 ---
@@ -93,7 +93,7 @@ every movie has a `tags` string, a readable genre string, and a display `label`.
 
 ---
 
-## Part 2 — Algorithm (Abdullah Mushtaq)
+## Part 2 — Algorithm (Ali Sufian)
 
 File: `recommender.py`
 
