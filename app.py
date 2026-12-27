@@ -22,64 +22,56 @@ from recommender import Recommender
 MOVIES_CSV = os.path.join("data", "tmdb_5000_movies.csv")
 CREDITS_CSV = os.path.join("data", "tmdb_5000_credits.csv")
 
-# Page setup (title shown on the browser tab + wide, centered content).
+# Page setup (title shown on the browser tab + centered content).
 st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="centered")
 
-# A little styling so the page looks modern. (The core project runs fine
-# without this; it is purely for presentation.)
+# A little styling so the page looks clean. A dim slate background with a
+# single warm accent colour. (The core project runs fine without this; it
+# is purely for presentation.)
+ACCENT = "#e0a458"   # warm amber accent used across the page
+
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
-    .stApp {
-        background:
-            radial-gradient(1100px 550px at 8% -10%, #2a2a72 0%, rgba(42,42,114,0) 55%),
-            radial-gradient(900px 480px at 112% 8%, rgba(255,75,110,0.22) 0%, rgba(255,75,110,0) 50%),
-            linear-gradient(160deg, #0b0f1a 0%, #0e1117 100%);
-    }
+    .stApp { background: #1b222c; }   /* dim slate, not harsh black */
 
     .hero {
-        background: linear-gradient(120deg, #ff4b6e 0%, #a239ea 50%, #4b6cff 100%);
-        padding: 2.2rem 2rem;
-        border-radius: 20px;
-        text-align: center;
-        box-shadow: 0 18px 40px rgba(162,57,234,0.35);
+        background: #242d39;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-left: 4px solid #e0a458;
+        padding: 1.8rem 2rem;
+        border-radius: 14px;
         margin-bottom: 1.6rem;
     }
-    .hero h1 { color: #fff; font-weight: 800; font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
-    .hero p  { color: rgba(255,255,255,0.92); font-size: 1.05rem; margin: 0.5rem 0 0; }
+    .hero h1 { color: #f2f4f7; font-weight: 700; font-size: 2.3rem; margin: 0; letter-spacing: -0.5px; }
+    .hero p  { color: #9aa3b2; font-size: 1.02rem; margin: 0.45rem 0 0; }
 
     .stButton > button {
-        background: linear-gradient(120deg, #ff4b6e, #a239ea);
-        color: #fff; border: none; border-radius: 12px;
-        padding: 0.6rem 1.8rem; font-weight: 600; font-size: 1rem;
-        transition: transform .15s ease, box-shadow .15s ease;
-        box-shadow: 0 8px 20px rgba(255,75,110,0.30);
+        background: #e0a458; color: #1b222c; border: none; border-radius: 10px;
+        padding: 0.55rem 1.7rem; font-weight: 600; font-size: 0.98rem;
+        transition: background .15s ease, transform .15s ease;
     }
-    .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(162,57,234,0.45);
-        color: #fff;
-    }
+    .stButton > button:hover { background: #ecbe80; color: #1b222c; transform: translateY(-1px); }
 
     [data-testid="stMetric"] {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.09);
-        padding: 1rem 1.1rem; border-radius: 16px;
+        background: #242d39;
+        border: 1px solid rgba(255,255,255,0.06);
+        padding: 1rem 1.1rem; border-radius: 12px;
     }
-    [data-testid="stMetricValue"] { color: #ff85a1; font-weight: 700; }
+    [data-testid="stMetricValue"] { color: #e0a458; font-weight: 700; }
 
     .section-title {
-        font-weight: 700; font-size: 1.3rem;
-        margin: 1.6rem 0 0.6rem; color: #fafafa;
+        font-weight: 600; font-size: 1.15rem;
+        margin: 1.6rem 0 0.55rem; color: #e8eaed;
     }
     .footer {
-        text-align: center; color: rgba(255,255,255,0.5);
+        text-align: center; color: #6b7482;
         font-size: 0.85rem; margin-top: 2.5rem; padding-top: 1rem;
-        border-top: 1px solid rgba(255,255,255,0.08);
+        border-top: 1px solid rgba(255,255,255,0.06);
     }
     </style>
     """,
@@ -113,7 +105,7 @@ for path in (MOVIES_CSV, CREDITS_CSV):
 recommender = load_model()
 labels = sorted(recommender.df["label"])  # all movie labels, A to Z
 
-# 1 + 2. Title and one-line description (inside a styled hero banner).
+# 1 + 2. Title and one-line description (inside a clean header panel).
 st.markdown(
     """
     <div class="hero">
@@ -126,7 +118,7 @@ st.markdown(
 
 # 3. Searchable dropdown with nothing selected at the start.
 selected = st.selectbox(
-    "🎞️ Choose a movie",
+    "Choose a movie",
     labels,
     index=None,
     placeholder="Type to search for a movie...",
@@ -145,9 +137,9 @@ if st.button("Recommend"):
         # Small summary cards above the results.
         top = results.iloc[0]
         c1, c2, c3 = st.columns(3)
-        c1.metric("🏆 Top match", top["title"])
-        c2.metric("🎯 Best similarity", f"{top['score']:.3f}")
-        c3.metric("🎞️ Shown", len(results))
+        c1.metric("Top match", top["title"])
+        c2.metric("Best similarity", f"{top['score']:.3f}")
+        c3.metric("Shown", len(results))
 
         # 6. Results table: Rank, Title, Year, Genres, Similarity (3 decimals).
         st.markdown('<div class="section-title">Your recommendations</div>',
@@ -185,7 +177,10 @@ if st.button("Recommend"):
         fig.patch.set_alpha(0.0)
         ax.set_facecolor("none")
 
-        colors = plt.cm.plasma(np.linspace(0.15, 0.85, len(scores)))
+        # One accent colour, fading in for a clean (non-rainbow) look.
+        rgb = (224 / 255, 164 / 255, 88 / 255)   # the amber accent
+        alphas = np.linspace(0.45, 1.0, len(scores))
+        colors = [(rgb[0], rgb[1], rgb[2], a) for a in alphas]
         bars = ax.barh(titles, scores, color=colors, edgecolor="none")
 
         # Write the score at the end of each bar.
@@ -193,11 +188,11 @@ if st.button("Recommend"):
             ax.text(bar.get_width() + 0.004,
                     bar.get_y() + bar.get_height() / 2,
                     f"{score:.3f}", va="center", ha="left",
-                    color="#cfd3dc", fontsize=8)
+                    color="#9aa3b2", fontsize=8)
 
-        ax.set_xlabel("Similarity", color="#cfd3dc")
-        ax.set_title("Similarity scores", color="#fafafa", fontweight="bold")
-        ax.tick_params(colors="#cfd3dc")
+        ax.set_xlabel("Similarity", color="#9aa3b2")
+        ax.set_title("Similarity scores", color="#e8eaed", fontweight="bold")
+        ax.tick_params(colors="#9aa3b2")
         for spine in ax.spines.values():
             spine.set_visible(False)
         ax.margins(x=0.14)
